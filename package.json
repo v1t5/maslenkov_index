@@ -5,10 +5,13 @@
   "type": "module",
   "description": "20 инженерных вопросов и результат по шкале Масленкова",
   "scripts": {
+    "check": "npm run check:content && npm test && npm run build && npm run check:build",
     "check:content": "node scripts/check-content.js",
+    "check:build": "node scripts/check-build.js",
     "test": "node --test",
     "build": "node scripts/build.js",
+    "release": "npm run check && node scripts/package-release.js",
     "dev": "node scripts/serve.js"
   },
-  "engines": { "node": ">=20" }
+  "engines": { "node": ">=24" }
 }

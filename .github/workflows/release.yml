@@ -1,0 +1,37 @@
+name: Prepare GitHub Release
+on:
+  push:
+    tags:
+      - 'v*'
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Check and package the tagged version
+        run: npm run release
+      - name: Create a draft release with the static archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$RELEASE_TAG" \
+            "release/maslenkov-${RELEASE_TAG}.tar.gz" \
+            "release/maslenkov-${RELEASE_TAG}.tar.gz.sha256" \
+            --verify-tag --draft --title "$RELEASE_TAG" --notes-file release/NOTES.md
