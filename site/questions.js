@@ -1,3 +1,5 @@
+import { reserveQuestions } from "./reserve-questions.js";
+export { reserveQuestions };
 export const TEST_VERSION = "2026.12.1";
 export const categories = [
   { id: "design", name: "System design", short: "Архитектура", count: 7 },
@@ -254,3 +256,5 @@ export const questions = [
     source: { title: "Google SRE: Implementing SLOs", url: "https://sre.google/workbook/implementing-slos/" },
   },
 ];
+
+export const questionBank = [...questions, ...reserveQuestions];
