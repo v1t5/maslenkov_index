@@ -10,7 +10,7 @@ const { version } = JSON.parse(await readFile(new URL("package.json", root), "ut
 assert.match(version, /^\d+\.\d+\.\d+(?:-[\da-zA-Z.-]+)?$/, "Недопустимая версия релиза");
 if (process.env.RELEASE_TAG) assert.equal(process.env.RELEASE_TAG, `v${version}`, "Тег должен совпадать с версией package.json");
 
-const changelog = (await readFile(new URL("CHANGELOG.md", root), "utf8")).split("\n");
+const changelog = (await readFile(new URL("CHANGELOG.md", root), "utf8")).split(/\r?\n/);
 const start = changelog.findIndex(line => line === `## ${version}`);
 assert.ok(start >= 0, `Нет описания версии ${version} в CHANGELOG.md`);
 const next = changelog.findIndex((line, index) => index > start && line.startsWith("## "));

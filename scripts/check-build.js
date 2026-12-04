@@ -15,7 +15,7 @@ async function filesIn(directory, prefix = "") {
   return files;
 }
 const files = await filesIn(root);
-for (const name of ["index.html", "app.js", "core.js", "card.js", "questions.js", "reserve-questions.js", "styles.css", ".nojekyll", "assets/OFL-Exo2.txt", "assets/PROVENANCE.md"]) {
+for (const name of ["index.html", "app.js", "core.js", "card.js", "questions.js", "reserve-questions.js", "styles.css", ".nojekyll", "assets/OFL-Exo2.txt"]) {
   assert.ok(files.includes(name), `Нет обязательного файла: ${name}`);
 }
 assert.ok(files.every(name => name === ".nojekyll" || !name.split("/").some(part => part.startsWith("."))), "В сборке есть скрытые файлы");

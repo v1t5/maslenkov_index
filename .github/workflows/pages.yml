@@ -1,6 +1,9 @@
 name: Publish Pages manually
 on:
   workflow_dispatch:
+  push:
+    branches: [master]
+    paths: [.github/workflows/pages.yml]
 permissions:
   contents: read
 concurrency:
@@ -27,6 +30,7 @@ jobs:
         with:
           path: dist
   deploy:
+    if: github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
