@@ -1,6 +1,6 @@
 import { reserveQuestions } from "./reserve-questions.js";
 export { reserveQuestions };
-export const TEST_VERSION = "2026.12.1";
+export const TEST_VERSION = "2026.12.2";
 export const categories = [
   { id: "design", name: "System design", short: "Архитектура", count: 7 },
   { id: "code", name: "Код и данные", short: "Код и данные", count: 6 },

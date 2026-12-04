@@ -1,49 +1,72 @@
-import { questions, categories, TEST_VERSION } from "./questions.js";
+import { questions, questionBank, categories, TEST_VERSION } from "./questions.js";
 
 export const STORAGE_KEY = "maslenkov.attempt";
-export function newAttempt(random = Math.random, now = Date.now()) {
-  const orders = questions.map(q => {
-    const ids = q.options.map(o => o.id);
-    for (let i = ids.length - 1; i > 0; i--) {
-      const j = Math.floor(random() * (i + 1));
-      [ids[i], ids[j]] = [ids[j], ids[i]];
-    }
-    return ids;
+export const ATTEMPT_SIZE = categories.reduce((sum, c) => sum + c.count, 0);
+const questionsById = new Map(questionBank.map(q => [q.id, q]));
+
+function shuffle(items, random) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+export function attemptQuestions(attempt) {
+  return attempt.questionIds.map(id => questionsById.get(id));
+}
+export function newAttempt(random = Math.random, now = Date.now(), previousQuestionIds = []) {
+  const previous = new Set(previousQuestionIds);
+  const selected = categories.flatMap(category => {
+    const pool = questionBank.filter(q => q.category === category.id);
+    const fresh = shuffle(pool.filter(q => !previous.has(q.id)), random);
+    const repeated = shuffle(pool.filter(q => previous.has(q.id)), random);
+    return shuffle([...fresh, ...repeated].slice(0, category.count), random);
   });
+  const orders = selected.map(q => shuffle(q.options.map(o => o.id), random));
   return { version: TEST_VERSION, startedAt: now, finishedAt: null, current: 0,
-    answers: questions.map(() => null), marked: questions.map(() => false),
+    questionIds: selected.map(q => q.id),
+    answers: selected.map(() => null), marked: selected.map(() => false),
     orders, status: "active", revision: 0 };
 }
 export function parseAttempt(raw) {
   if (!raw) return { attempt: null, reason: null };
   try {
     const a = JSON.parse(raw);
-    if (!a || a.version !== TEST_VERSION) return { attempt: null, reason: "version" };
-    const valid = Array.isArray(a.answers) && a.answers.length === 20 &&
-      a.answers.every((v, i) => v === null || v === "unknown" || questions[i].options.some(o => o.id === v)) &&
+    const legacy = a?.version === "2026.12.1";
+    if (!a || (!legacy && a.version !== TEST_VERSION)) return { attempt: null, reason: "version" };
+    const questionIds = legacy ? questions.map(q => q.id) : a.questionIds;
+    const validQuestions = Array.isArray(questionIds) && questionIds.length === ATTEMPT_SIZE &&
+      new Set(questionIds).size === ATTEMPT_SIZE && questionIds.every(id => questionsById.has(id)) &&
+      categories.every(c => questionIds.filter(id => questionsById.get(id).category === c.id).length === c.count);
+    if (!validQuestions || !Array.isArray(a.answers)) return { attempt: null, reason: "corrupt" };
+    const selected = questionIds.map(id => questionsById.get(id));
+    const answers = a.answers.map(v => legacy && v === "unknown" ? null : v);
+    const valid = answers.length === ATTEMPT_SIZE &&
+      answers.every((v, i) => v === null || selected[i].options.some(o => o.id === v)) &&
       Array.isArray(a.marked) && a.marked.length === 20 && a.marked.every(v => typeof v === "boolean") &&
       Array.isArray(a.orders) && a.orders.length === 20 && a.orders.every((order, i) =>
         Array.isArray(order) && order.length === 4 && new Set(order).size === 4 &&
-        order.every(id => questions[i].options.some(o => o.id === id))) &&
+        order.every(id => selected[i].options.some(o => o.id === id))) &&
       Number.isInteger(a.current) && a.current >= 0 && a.current < 20 &&
       Number.isFinite(a.startedAt) && a.startedAt > 0 &&
       Number.isInteger(a.revision) && a.revision >= 0 &&
       ((a.status === "active" && a.finishedAt === null) ||
        (a.status === "complete" && Number.isFinite(a.finishedAt) && a.finishedAt >= a.startedAt));
     if (!valid) return { attempt: null, reason: "corrupt" };
-    return { attempt: { version: a.version, startedAt: a.startedAt, finishedAt: a.finishedAt,
-      current: a.current, answers: [...a.answers], marked: [...a.marked],
-      orders: a.orders.map(o => [...o]), status: a.status, revision: a.revision }, reason: null };
+    return { attempt: { version: TEST_VERSION, startedAt: a.startedAt, finishedAt: a.finishedAt,
+      questionIds: [...questionIds], current: a.current, answers, marked: [...a.marked],
+      orders: a.orders.map(o => [...o]), status: a.status, revision: a.revision }, reason: legacy ? "migrated" : null };
   } catch { return { attempt: null, reason: "corrupt" }; }
 }
 export function tally(attempt) {
-  const correct = questions.filter((q, i) => attempt.answers[i] === q.correct).length;
-  return { correct, value: correct / 4, total: questions.length,
-    answered: attempt.answers.filter(a => a && a !== "unknown").length,
-    unknown: attempt.answers.filter(a => a === "unknown").length,
+  const selected = attemptQuestions(attempt);
+  const correct = selected.filter((q, i) => attempt.answers[i] === q.correct).length;
+  return { correct, value: correct / 4, total: selected.length,
+    answered: attempt.answers.filter(a => a !== null).length,
     skipped: attempt.answers.filter(a => a === null).length,
     categories: categories.map(c => ({ ...c,
-      correct: questions.filter((q, i) => q.category === c.id && attempt.answers[i] === q.correct).length })) };
+      correct: selected.filter((q, i) => q.category === c.id && attempt.answers[i] === q.correct).length })) };
 }
 export function scoreLabel(value) {
   if (!Number.isFinite(value) || value < 0 || value > 5) throw new RangeError("Оценка вне шкалы");

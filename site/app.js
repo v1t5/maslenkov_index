@@ -1,5 +1,5 @@
-import { questions, categories } from "./questions.js";
-import { STORAGE_KEY, newAttempt, parseAttempt, tally, scoreLabel, verdict, avatarFill, resolveRoute } from "./core.js";
+import { categories } from "./questions.js";
+import { STORAGE_KEY, newAttempt, attemptQuestions, parseAttempt, tally, scoreLabel, verdict, avatarFill, resolveRoute } from "./core.js";
 import { downloadCard } from "./card.js";
 
 const main = document.querySelector("main");
@@ -15,6 +15,10 @@ attempt = restored.attempt;
 function announce(message) { notice.textContent = message; notice.hidden = !message; }
 if (restored.reason === "version") announce("Банк вопросов обновился. Предыдущая попытка несовместима с этой версией — начни новую.");
 if (restored.reason === "corrupt") announce("Не удалось восстановить сохранённую попытку. Можно начать новую.");
+if (restored.reason === "migrated") {
+  announce("Сохранённая попытка обновлена. Вопросы и выбранные ответы сохранены; прежние служебные варианты учтены как пропуски.");
+  persist();
+}
 if (!storageAvailable) announce("Браузер не разрешает сохранение. Тест работает, но после закрытия страницы прогресс потеряется.");
 
 function h(tag, props = {}, ...children) {
@@ -57,7 +61,7 @@ function confirmRestart() {
   dialog.showModal();
 }
 function start() {
-  attempt = newAttempt();
+  attempt = newAttempt(Math.random, Date.now(), attempt?.questionIds ?? []);
   reviewErrorsOnly = false;
   persist();
   navigate("question/1");
@@ -102,7 +106,7 @@ function startScreen() {
             () => resume ? goQuestion(attempt.current) : finished ? navigate("result") : start(), "primary"),
           attempt ? button("Начать заново", confirmRestart, "text-button") : null),
         resume ? h("p", { className: "save-note" }, "Сохранено ответов: " + attempt.answers.filter(v => v !== null).length + " из 20. Можно продолжить с этого места.") : null,
-        h("p", { className: "small-note" }, "Реальные ситуации, неоднозначные компромиссы и немного самоиронии. Разбор каждого ответа — в финале.")),
+        h("p", { className: "small-note" }, "20 ситуаций из банка 32 вопросов. В новой попытке состав обновится. Разбор каждого ответа — в финале.")),
       h("figure", { className: "preview" }, resultCard(3.5, true), h("figcaption", {}, "Пример результата. Твой ещё предстоит узнать."))),
     h("section", { className: "topics", "aria-labelledby": "topics-heading" },
       h("h2", { id: "topics-heading" }, "От кода до последствий"),
@@ -117,7 +121,7 @@ function startScreen() {
 }
 function navigation(current) {
   const progress = attempt.answers.filter(v => v !== null).length;
-  const grid = h("div", { className: "question-grid" }, questions.map((q, i) => {
+  const grid = h("div", { className: "question-grid" }, attemptQuestions(attempt).map((q, i) => {
     const answered = attempt.answers[i] !== null;
     const status = (answered ? "ответ есть" : "без ответа") + (attempt.marked[i] ? ", отмечен" : "");
     return button(String(i + 1), () => goQuestion(i), "question-dot" +
@@ -134,7 +138,7 @@ function navigation(current) {
 }
 function questionScreen(index) {
   if (attempt.current !== index) { attempt.current = index; persist(); }
-  const q = questions[index];
+  const q = attemptQuestions(attempt)[index];
   const category = categories.find(c => c.id === q.category);
   const answered = attempt.answers.filter(v => v !== null).length;
   const options = attempt.orders[index].map(id => q.options.find(o => o.id === id));
@@ -143,11 +147,11 @@ function questionScreen(index) {
     render({ focus: "option-" + id, scroll: false });
   };
   const fieldset = h("fieldset", { className: "answers" }, h("legend", {}, "Выбери один наиболее подходящий ответ"));
-  [...options, { id: "unknown", text: "Не знаю — хочу разобраться" }].forEach((o, position) => {
+  options.forEach((o, position) => {
     const selected = attempt.answers[index] === o.id;
-    fieldset.append(h("label", { className: "answer" + (selected ? " selected" : "") + (o.id === "unknown" ? " unknown" : "") },
+    fieldset.append(h("label", { className: "answer" + (selected ? " selected" : "") },
       h("input", { type: "radio", name: "answer", id: "option-" + o.id, value: o.id, checked: selected, onchange: () => choose(o.id) }),
-      h("span", { className: "answer-index", "aria-hidden": "true" }, selected ? "" : o.id === "unknown" ? "?" : String.fromCharCode(65 + position)),
+      h("span", { className: "answer-index", "aria-hidden": "true" }, selected ? "" : String.fromCharCode(65 + position)),
       h("span", { className: "answer-text" }, o.text)));
   });
   return h("div", { className: "test-screen" },
@@ -170,13 +174,12 @@ function questionScreen(index) {
 }
 function submitScreen() {
   const stats = tally(attempt);
-  const toRevisit = questions.map((q, i) => ({ q, i })).filter(({ i }) => attempt.answers[i] === null || attempt.marked[i]);
+  const toRevisit = attemptQuestions(attempt).map((q, i) => ({ q, i })).filter(({ i }) => attempt.answers[i] === null || attempt.marked[i]);
   return h("section", { className: "submit-screen narrow" },
     h("h1", {}, "Готов узнать результат?"),
     h("p", { className: "lead" }, "После завершения откроется оценка и разбор. До этого момента любой ответ можно изменить."),
     h("dl", { className: "submit-stats" },
       h("div", {}, h("dt", {}, "Выбрано ответов"), h("dd", {}, stats.answered)),
-      h("div", {}, h("dt", {}, "Не знаю"), h("dd", {}, stats.unknown)),
       h("div", {}, h("dt", {}, "Без ответа"), h("dd", {}, stats.skipped))),
     stats.skipped ? h("p", { className: "inline-note" }, "За вопросы без ответа будет начислено 0 баллов.") : null,
     toRevisit.length ? h("div", { className: "revisit" }, h("h2", {}, "Можно вернуться"),
@@ -213,7 +216,7 @@ function resultScreen() {
 }
 function reviewScreen() {
   const result = tally(attempt);
-  const list = questions.map((q, i) => ({ q, i })).filter(({ q, i }) => !reviewErrorsOnly || attempt.answers[i] !== q.correct);
+  const list = attemptQuestions(attempt).map((q, i) => ({ q, i })).filter(({ q, i }) => !reviewErrorsOnly || attempt.answers[i] !== q.correct);
   return h("section", { className: "review-screen narrow" },
     h("h1", {}, "Разберём решения"),
     h("p", { className: "lead" }, "У каждого решения есть границы. Здесь — правильные ответы, объяснения альтернатив и источники."),
@@ -228,7 +231,7 @@ function reviewScreen() {
       const correct = selected === q.correct;
       return h("details", { className: "review-item" + (correct ? " correct" : " incorrect") },
         h("summary", {}, h("span", { className: "review-number" }, String(i + 1).padStart(2, "0")), h("span", { className: "review-title" }, q.title),
-          h("span", { className: "review-status" }, correct ? "Верно" : selected === null ? "Пропущен" : selected === "unknown" ? "Не знаю" : "Ошибка")),
+          h("span", { className: "review-status" }, correct ? "Верно" : selected === null ? "Пропущен" : "Ошибка")),
         h("div", { className: "review-content" }, h("p", {}, q.prompt),
           q.code ? h("pre", { tabindex: "0" }, h("code", {}, q.code)) : null,
           h("div", { className: "review-options" }, attempt.orders[i].map(id => {
