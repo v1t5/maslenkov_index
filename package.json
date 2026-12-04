@@ -1,0 +1,14 @@
+{
+  "name": "naskolko-ty-maslenkov",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "20 инженерных вопросов и результат по шкале Масленкова",
+  "scripts": {
+    "check:content": "node scripts/check-content.js",
+    "test": "node --test",
+    "build": "node scripts/build.js",
+    "dev": "node scripts/serve.js"
+  },
+  "engines": { "node": ">=20" }
+}
