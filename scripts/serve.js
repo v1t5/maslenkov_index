@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 const args = process.argv.slice(2);
 const portIndex = args.indexOf("--port");
 const port = portIndex >= 0 ? Number(args[portIndex + 1]) : 5173;
+const projectPath = "/maslenkov_index";
 const root = fileURLToPath(new URL(args.includes("--dist") ? "../dist/" : "../site/", import.meta.url));
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml",
@@ -13,8 +14,8 @@ const server = http.createServer(async (req, res) => {
   try {
     let path = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
     // Both mounts are available to verify project Pages paths locally.
-    if (path === "/maslenkov") { res.writeHead(301, { Location: "/maslenkov/" }); res.end(); return; }
-    if (path.startsWith("/maslenkov/")) path = path.slice("/maslenkov".length);
+    if (path === projectPath) { res.writeHead(301, { Location: projectPath + "/" }); res.end(); return; }
+    if (path.startsWith(projectPath + "/")) path = path.slice(projectPath.length);
     let file = resolve(root, "." + path);
     if (file !== root.slice(0, -1) && !file.startsWith(root.endsWith(sep) ? root : root + sep)) {
       res.writeHead(403); res.end(); return;
@@ -25,4 +26,4 @@ const server = http.createServer(async (req, res) => {
     res.end(body);
   } catch { res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }); res.end("Not found"); }
 });
-server.listen(port, "127.0.0.1", () => console.log("Local: http://127.0.0.1:" + port + "/\nPages check: http://127.0.0.1:" + port + "/maslenkov/"));
+server.listen(port, "127.0.0.1", () => console.log("Local: http://127.0.0.1:" + port + "/\nPages check: http://127.0.0.1:" + port + projectPath + "/"));
