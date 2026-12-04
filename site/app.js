@@ -147,7 +147,7 @@ function questionScreen(index) {
     const selected = attempt.answers[index] === o.id;
     fieldset.append(h("label", { className: "answer" + (selected ? " selected" : "") + (o.id === "unknown" ? " unknown" : "") },
       h("input", { type: "radio", name: "answer", id: "option-" + o.id, value: o.id, checked: selected, onchange: () => choose(o.id) }),
-      h("span", { className: "answer-index", "aria-hidden": "true" }, o.id === "unknown" ? "?" : String.fromCharCode(65 + position)),
+      h("span", { className: "answer-index", "aria-hidden": "true" }, selected ? "" : o.id === "unknown" ? "?" : String.fromCharCode(65 + position)),
       h("span", { className: "answer-text" }, o.text)));
   });
   return h("div", { className: "test-screen" },

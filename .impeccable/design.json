@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T10:45:23.817143+00:00",
+  "title": "Design System: Насколько ты Масленков?",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Ночное поле",
+        "tonalRamp": [
+          "oklch(15% 0.0069 289.49)",
+          "oklch(25% 0.0115 289.49)",
+          "oklch(35% 0.0161 289.49)",
+          "oklch(45% 0.0184 289.49)",
+          "oklch(60% 0.0184 289.49)",
+          "oklch(72% 0.0184 289.49)",
+          "oklch(84% 0.0118 289.49)",
+          "oklch(95% 0.0037 289.49)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Поверхность",
+        "tonalRamp": [
+          "oklch(15% 0.0087 292.02)",
+          "oklch(25% 0.0146 292.02)",
+          "oklch(35% 0.0204 292.02)",
+          "oklch(45% 0.0233 292.02)",
+          "oklch(60% 0.0233 292.02)",
+          "oklch(72% 0.0233 292.02)",
+          "oklch(84% 0.0149 292.02)",
+          "oklch(95% 0.0047 292.02)"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Приподнятая поверхность",
+        "tonalRamp": [
+          "oklch(15% 0.0105 293.50)",
+          "oklch(25% 0.0176 293.50)",
+          "oklch(35% 0.0246 293.50)",
+          "oklch(45% 0.0281 293.50)",
+          "oklch(60% 0.0281 293.50)",
+          "oklch(72% 0.0281 293.50)",
+          "oklch(84% 0.0180 293.50)",
+          "oklch(95% 0.0056 293.50)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Основной текст",
+        "tonalRamp": [
+          "oklch(15% 0.0041 303.12)",
+          "oklch(25% 0.0069 303.12)",
+          "oklch(35% 0.0096 303.12)",
+          "oklch(45% 0.0110 303.12)",
+          "oklch(60% 0.0110 303.12)",
+          "oklch(72% 0.0110 303.12)",
+          "oklch(84% 0.0070 303.12)",
+          "oklch(95% 0.0022 303.12)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Приглушённый текст",
+        "tonalRamp": [
+          "oklch(15% 0.0114 300.87)",
+          "oklch(25% 0.0190 300.87)",
+          "oklch(35% 0.0266 300.87)",
+          "oklch(45% 0.0303 300.87)",
+          "oklch(60% 0.0303 300.87)",
+          "oklch(72% 0.0303 300.87)",
+          "oklch(84% 0.0194 300.87)",
+          "oklch(95% 0.0061 300.87)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Разделитель",
+        "tonalRamp": [
+          "oklch(15% 0.0148 296.39)",
+          "oklch(25% 0.0247 296.39)",
+          "oklch(35% 0.0346 296.39)",
+          "oklch(45% 0.0396 296.39)",
+          "oklch(60% 0.0396 296.39)",
+          "oklch(72% 0.0396 296.39)",
+          "oklch(84% 0.0253 296.39)",
+          "oklch(95% 0.0079 296.39)"
+        ]
+      },
+      "lime": {
+        "role": "primary",
+        "displayName": "Лайм",
+        "tonalRamp": [
+          "oklch(15% 0.0786 125.63)",
+          "oklch(25% 0.1310 125.63)",
+          "oklch(35% 0.1833 125.63)",
+          "oklch(45% 0.2095 125.63)",
+          "oklch(60% 0.2095 125.63)",
+          "oklch(72% 0.2095 125.63)",
+          "oklch(84% 0.1341 125.63)",
+          "oklch(95% 0.0419 125.63)"
+        ]
+      },
+      "purple": {
+        "role": "secondary",
+        "displayName": "Фиолетовый",
+        "tonalRamp": [
+          "oklch(15% 0.0805 307.03)",
+          "oklch(25% 0.1342 307.03)",
+          "oklch(35% 0.1879 307.03)",
+          "oklch(45% 0.2147 307.03)",
+          "oklch(60% 0.2147 307.03)",
+          "oklch(72% 0.2147 307.03)",
+          "oklch(84% 0.1374 307.03)",
+          "oklch(95% 0.0429 307.03)"
+        ]
+      },
+      "error": {
+        "role": "tertiary",
+        "displayName": "Ошибка",
+        "tonalRamp": [
+          "oklch(15% 0.0332 29.34)",
+          "oklch(25% 0.0554 29.34)",
+          "oklch(35% 0.0775 29.34)",
+          "oklch(45% 0.0886 29.34)",
+          "oklch(60% 0.0886 29.34)",
+          "oklch(72% 0.0886 29.34)",
+          "oklch(84% 0.0567 29.34)",
+          "oklch(95% 0.0177 29.34)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Стартовый заголовок",
+        "purpose": "Exo 2 italic 800; размер меняется на 1100, 760 и 390px."
+      },
+      "headline": {
+        "displayName": "Заголовок экрана",
+        "purpose": "Exo 2 italic 800; экран вопроса имеет собственный размер."
+      },
+      "title": {
+        "displayName": "Заголовок раздела",
+        "purpose": "Exo 2 italic 800."
+      },
+      "body": {
+        "displayName": "Основной текст",
+        "purpose": "Arial для вопросов, ответов и объяснений."
+      },
+      "label": {
+        "displayName": "Кнопка",
+        "purpose": "Arial bold для действий."
+      },
+      "score": {
+        "displayName": "Оценка",
+        "purpose": "Exo 2 italic 800; число увеличено относительно фамилии."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "control-transition",
+        "value": ".16s ease",
+        "purpose": "Фон, текст и границы кнопок; фон и границы ответов."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "none",
+        "purpose": "Анимации и переходы отключены при prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "max-390",
+        "value": "390px"
+      },
+      {
+        "name": "max-760",
+        "value": "760px"
+      },
+      {
+        "name": "max-1100",
+        "value": "1100px"
+      },
+      {
+        "name": "min-1200",
+        "value": "1200px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Основная кнопка",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Основное действие текущего экрана.",
+      "html": "<button type=\"button\" class=\"ds-button ds-primary\">Начать тест</button>",
+      "css": ".ds-button{font:700 .95rem/1.55 Arial,Helvetica,sans-serif;cursor:pointer;border:1px solid var(--line,#423c53);border-radius:9px;min-height:46px;padding:12px 20px;background:var(--surface,#1b1925);color:var(--text,#faf7ff);transition:background .16s ease,color .16s ease,border-color .16s ease}.ds-button:hover:not(:disabled){background:var(--surface-raised,#242130);border-color:var(--purple,#b463f5)}.ds-button:active:not(:disabled){background:#342c45}.ds-button:focus-visible{outline:3px solid var(--lime,#c6ff49);outline-offset:5px}.ds-button:disabled{opacity:.45;cursor:not-allowed}.ds-primary{background:var(--lime,#c6ff49);color:#182006;border-color:var(--lime,#c6ff49)}.ds-primary:hover:not(:disabled){background:#d7ff86;border-color:#d7ff86}.ds-primary:active:not(:disabled){background:#b4ed32}@media(prefers-reduced-motion:reduce){.ds-button,.ds-answer{transition:none}}"
+    },
+    {
+      "name": "Второстепенная кнопка",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Дополнительное действие.",
+      "html": "<button type=\"button\" class=\"ds-button\">Скачать карточку PNG</button>",
+      "css": ".ds-button{font:700 .95rem/1.55 Arial,Helvetica,sans-serif;cursor:pointer;border:1px solid var(--line,#423c53);border-radius:9px;min-height:46px;padding:12px 20px;background:var(--surface,#1b1925);color:var(--text,#faf7ff);transition:background .16s ease,color .16s ease,border-color .16s ease}.ds-button:hover:not(:disabled){background:var(--surface-raised,#242130);border-color:var(--purple,#b463f5)}.ds-button:active:not(:disabled){background:#342c45}.ds-button:focus-visible{outline:3px solid var(--lime,#c6ff49);outline-offset:5px}.ds-button:disabled{opacity:.45;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-button,.ds-answer{transition:none}}"
+    },
+    {
+      "name": "Текстовая кнопка",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Ненавязчивое дополнительное действие.",
+      "html": "<button type=\"button\" class=\"ds-button ds-text\">Начать заново</button>",
+      "css": ".ds-button{font:700 .95rem/1.55 Arial,Helvetica,sans-serif;cursor:pointer;border:1px solid var(--line,#423c53);border-radius:9px;min-height:46px;padding:12px 20px;background:var(--surface,#1b1925);color:var(--text,#faf7ff);transition:background .16s ease,color .16s ease,border-color .16s ease}.ds-button:hover:not(:disabled){background:var(--surface-raised,#242130);border-color:var(--purple,#b463f5)}.ds-button:active:not(:disabled){background:#342c45}.ds-button:focus-visible{outline:3px solid var(--lime,#c6ff49);outline-offset:5px}.ds-button:disabled{opacity:.45;cursor:not-allowed}.ds-text{background:transparent;border-color:transparent;color:var(--muted,#bcb5ca);padding-left:12px;padding-right:12px}.ds-text:hover:not(:disabled){color:var(--text,#faf7ff);background:var(--surface,#1b1925);border-color:transparent}@media(prefers-reduced-motion:reduce){.ds-button,.ds-answer{transition:none}}"
+    },
+    {
+      "name": "Ответ с radio",
+      "kind": "input",
+      "refersTo": "answer",
+      "description": "Native radio; checked воспроизводит выбранное состояние приложения без JavaScript.",
+      "html": "<label class=\"ds-answer\"><input class=\"ds-radio\" type=\"radio\" name=\"ds-answer\" checked><span class=\"ds-answer-index\" aria-hidden=\"true\"><span class=\"ds-letter\">A</span></span><span class=\"ds-answer-text\">32 реплики</span></label>",
+      "css": ".ds-answer{position:relative;display:flex;align-items:center;gap:15px;border:1px solid var(--line,#423c53);border-radius:10px;padding:17px 18px;cursor:pointer;background:var(--surface,#1b1925);color:var(--text,#faf7ff);font:1rem/1.6 Arial,Helvetica,sans-serif;transition:background .16s ease,border-color .16s ease}.ds-answer:hover{border-color:var(--purple,#b463f5);background:#262030}.ds-answer:has(.ds-radio:checked){border-color:var(--lime,#c6ff49);background:#222918}.ds-answer:focus-within{outline:2px solid var(--lime,#c6ff49);outline-offset:3px}.ds-radio{position:absolute;opacity:0;width:1px;height:1px}.ds-answer-index{display:grid;place-items:center;flex-shrink:0;width:30px;height:30px;border:1px solid #625a73;border-radius:6px;font-size:.85rem;font-weight:700;color:var(--muted,#bcb5ca)}.ds-answer:has(.ds-radio:checked) .ds-answer-index{background:var(--lime,#c6ff49);color:#172007;border-color:var(--lime,#c6ff49)}.ds-answer:has(.ds-radio:checked) .ds-letter{display:none}.ds-answer:has(.ds-radio:checked) .ds-answer-index::after{content:\"\";width:8px;height:13px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}@media(max-width:760px){.ds-answer{padding:14px 12px;gap:12px;font-size:.95rem}.ds-answer-index{width:27px;height:27px}}@media(prefers-reduced-motion:reduce){.ds-button,.ds-answer{transition:none}}"
+    },
+    {
+      "name": "Карта вопросов",
+      "kind": "nav",
+      "refersTo": "question-map",
+      "description": "Пять колонок, текущий вопрос, ответ и отметка для возврата.",
+      "html": "<details class=\"ds-map\" open><summary class=\"ds-map-summary\">Все вопросы · 1/20</summary><nav class=\"ds-map-grid\" aria-label=\"Навигация по тесту\"><button type=\"button\" class=\"ds-map-button ds-current ds-answered\" aria-label=\"Вопрос 1, ответ есть\" aria-current=\"step\">1</button><button type=\"button\" class=\"ds-map-button\" aria-label=\"Вопрос 2, без ответа\">2</button><button type=\"button\" class=\"ds-map-button\" aria-label=\"Вопрос 3, без ответа\">3</button><button type=\"button\" class=\"ds-map-button ds-marked\" aria-label=\"Вопрос 4, без ответа, отмечен\">4</button><button type=\"button\" class=\"ds-map-button\" aria-label=\"Вопрос 5, без ответа\">5</button><button type=\"button\" class=\"ds-map-button\" aria-label=\"Вопрос 6, без ответа\">6</button><button type=\"button\" class=\"ds-map-button\" aria-label=\"Вопрос 7, без ответа\">7</button><button type=\"button\" class=\"ds-map-button\" aria-label=\"Вопрос 8, без ответа\">8</button><button type=\"button\" class=\"ds-map-button\" aria-label=\"Вопрос 9, без ответа\">9</button><button type=\"button\" class=\"ds-map-button\" aria-label=\"Вопрос 10, без ответа\">10</button><button type=\"button\" class=\"ds-map-button\" aria-label=\"Вопрос 11, без ответа\">11</button><button type=\"button\" class=\"ds-map-button\" aria-label=\"Вопрос 12, без ответа\">12</button><button type=\"button\" class=\"ds-map-button\" aria-label=\"Вопрос 13, без ответа\">13</button><button type=\"button\" class=\"ds-map-button\" aria-label=\"Вопрос 14, без ответа\">14</button><button type=\"button\" class=\"ds-map-button\" aria-label=\"Вопрос 15, без ответа\">15</button><button type=\"button\" class=\"ds-map-button\" aria-label=\"Вопрос 16, без ответа\">16</button><button type=\"button\" class=\"ds-map-button\" aria-label=\"Вопрос 17, без ответа\">17</button><button type=\"button\" class=\"ds-map-button\" aria-label=\"Вопрос 18, без ответа\">18</button><button type=\"button\" class=\"ds-map-button\" aria-label=\"Вопрос 19, без ответа\">19</button><button type=\"button\" class=\"ds-map-button\" aria-label=\"Вопрос 20, без ответа\">20</button></nav><p class=\"ds-map-legend\">Заполненные — с ответом. Фиолетовая точка — вернуться позже.</p></details>",
+      "css": ".ds-map{padding:20px;background:var(--surface,#1b1925);color:var(--text,#faf7ff);border:1px solid var(--line,#423c53);border-radius:14px;font:1rem/1.55 Arial,Helvetica,sans-serif}.ds-map-summary{font-size:.95rem;font-weight:700;cursor:pointer}.ds-map-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:20px}.ds-map-button{position:relative;cursor:pointer;background:var(--bg,#111019);color:var(--text,#faf7ff);border:1px solid var(--line,#423c53);border-radius:6px;padding:0;min-height:34px;aspect-ratio:1;font:700 .875rem/1.55 Arial,Helvetica,sans-serif;transition:background .16s ease,color .16s ease,border-color .16s ease}.ds-map-button:hover{background:var(--surface-raised,#242130);border-color:var(--purple,#b463f5)}.ds-map-button:active{background:#342c45}.ds-map-button:focus-visible,.ds-map-summary:focus-visible{outline:3px solid var(--lime,#c6ff49);outline-offset:5px}.ds-map-button.ds-answered{background:#303b21;color:var(--lime,#c6ff49);border-color:#617b32}.ds-map-button.ds-current{outline:2px solid var(--lime,#c6ff49);outline-offset:1px}.ds-marked::after{content:\"\";position:absolute;right:3px;top:3px;width:5px;height:5px;border-radius:50%;background:var(--purple,#b463f5)}.ds-map-legend{font-size:.8rem;color:var(--muted,#bcb5ca);line-height:1.6;margin:18px 0}@media(max-width:760px){.ds-map{padding:12px}.ds-map-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.ds-map-button{min-width:44px;min-height:44px;aspect-ratio:auto}}@media(prefers-reduced-motion:reduce){.ds-map-button{transition:none}}"
+    },
+    {
+      "name": "Бейдж результата",
+      "kind": "chip",
+      "refersTo": "result-badge",
+      "description": "Неинтерактивная игровая подпись под вердиктом.",
+      "html": "<span class=\"ds-result-badge\">Дежурство без паники</span>",
+      "css": ".ds-result-badge{display:inline-block;font:italic 800 1.25rem/1.55 \"Exo 2\",Arial,sans-serif;color:var(--lime,#c6ff49);border:1px solid var(--lime,#c6ff49);border-radius:8px;padding:8px 18px}@media(max-width:760px){.ds-result-badge{font-size:.95rem;padding:8px 12px}}"
+    },
+    {
+      "name": "Поверхность результата",
+      "kind": "card",
+      "refersTo": "result-card",
+      "description": "Типографическое ядро карточки; пять фотографий описаны в DESIGN.md, исходник сохраняется в assets.",
+      "html": "<div class=\"ds-card\"><p class=\"ds-score\"><span class=\"ds-score-number\">3,5</span> <span>Масленкова</span></p><p class=\"ds-verdict\">Решения принимает сам</p></div>",
+      "css": ".ds-card{background:#15121f;border:2px solid var(--purple,#b463f5);border-radius:14px;padding:30px 34px;text-align:center;overflow:hidden;color:var(--text,#faf7ff)}.ds-score{font:italic 800 4.6rem/1.05 \"Exo 2\",Arial,sans-serif;letter-spacing:-.03em;display:flex;align-items:baseline;justify-content:center;gap:16px;margin:28px 0 26px}.ds-score-number{color:var(--lime,#c6ff49);font-size:1.2em;white-space:nowrap;font-variant-numeric:tabular-nums}.ds-verdict{font:italic 800 1.75rem/1.25 \"Exo 2\",Arial,sans-serif;padding:12px;border:2px solid var(--purple,#b463f5);border-radius:8px;margin:0}@media(max-width:1100px){.ds-score{font-size:3.6rem}}@media(max-width:760px){.ds-card{padding:22px 14px}.ds-score{font-size:2rem;gap:9px;margin:23px 0}.ds-verdict{font-size:1.2rem;padding:10px 6px}}@media(max-width:390px){.ds-score{font-size:1.8rem}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Шкала Масленкова",
+    "overview": "Тёмная игровая графика развивается из закреплённого пользователем референса: почти чёрное поле, лаймовые акценты, фиолетовые рамки, пять круглых фотографий и крупный наклонный результат. Название направления сохраняет уже существующий бренд интерфейса.\n\nВопросы и объяснения читаются на спокойных поверхностях; характер проявляется в заголовках, выборе и итоговой карточке. Документ описывает текущие `site/styles.css`, `site/app.js`, `site/card.js` и `site/index.html` на 4 декабря 2026 года. Сценарии и режимы поверхностей находятся в `docs/UX.md`, источники ресурсов — в `site/assets/PROVENANCE.md`.",
+    "keyCharacteristics": [
+      "Почти чёрный фон и светлый текст с приглушёнными подписями.",
+      "Лайм для основных действий, выбранных ответов и числовой оценки.",
+      "Фиолетовые контуры и крупная наклонная типографика результата.",
+      "Плоские поверхности, native-контролы и явный клавиатурный фокус."
+    ],
+    "rules": [
+      {
+        "name": "The State Rule",
+        "body": "Цвет состояния дополняется формой или текстом: выбранный ответ имеет галочку, текущий вопрос — контур, результат разбора — словесную подпись.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** сохранять палитру референса, наклонный Exo 2 для крупных ролей и Arial для чтения.",
+      "**Do** сопровождать цветовые состояния галочкой, контуром или словесной подписью.",
+      "**Do** сохранять пять колонок карты и мобильные кнопки минимум 44 × 44px.",
+      "**Do** использовать исходный растр и одну область фотографии в интерфейсе и экспорте."
+    ],
+    "donts": [
+      "**Don't** заменять читаемый текст вопросов декоративным шрифтом.",
+      "**Don't** передавать выбор или результат разбора только цветом.",
+      "**Don't** добавлять тени и декоративное движение как якобы существующие токены системы.",
+      "**Don't** переносить текст о зарплате из изображения в продуктовые утверждения."
+    ]
+  }
+}
