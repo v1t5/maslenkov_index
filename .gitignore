@@ -4,3 +4,8 @@ dist/
 .impeccable/*
 !.impeccable/design.json
 *.log
+docs/
+/DESIGN.md
+/PLAN.md
+/PRODUCT.md
+/STAGES.md
