@@ -98,7 +98,7 @@ function startScreen() {
     h("section", { className: "welcome" },
       h("div", { className: "welcome-copy" },
         h("h1", {}, "Насколько ты ", h("span", {}, "Масленков?")),
-        h("p", { className: "lead" }, "Проектируешь системы. Пишешь код. Держишь прод. Проверим инженерную интуицию?"),
+        h("p", { className: "lead" }, "Проектируешь системы? Пишешь код? Держишь прод? Отец/Мать 3х детей?", h("br"), "Проверим инженерную интуицию!"),
         h("p", { className: "audience" }, "Для senior, senior+, staff и lead"),
         h("div", { className: "facts" }, h("span", {}, h("strong", {}, "20"), " вопросов"), h("span", {}, h("strong", {}, "30–40"), " минут"), h("span", {}, "Без таймера")),
         h("div", { className: "actions welcome-actions" },
